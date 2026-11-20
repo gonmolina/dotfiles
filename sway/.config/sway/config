@@ -236,11 +236,18 @@ bar {
 # Definir carpeta de capturas
 set $screenshot_dir ~/Pictures/Screenshots
 
-# 1. Capturar toda la pantalla
-bindsym Print exec grim $screenshot_dir/$(date +%Y-%m-%d_%H-%M-%S).png && notify-send "Captura guardada"
+# 1. Capturar toda la pantalla y abrir en swappy
+## Abrir swappy como ventana flotante
+for_window [app_id="swappy"] floating enable
 
-# 2. Capturar una selección rectangular (o una ventana al hacer clic)
-bindsym $mod+Print exec grim -g "$(slurp)" $screenshot_dir/$(date +%Y-%m-%d_%H-%M-%S).png && notify-send "Área guardada"
+bindsym Print exec ~/.config/sway/scripts/screenshot_swappy.sh
+# Captura anterior (toda la pantalla directo a archivo):
+# bindsym Print exec grim $screenshot_dir/$(date +%Y-%m-%d_%H-%M-%S).png && notify-send "Captura guardada"
+
+
+# 2. Capturar una selección rectangular (o una ventana al hacer clic) y abrir en swappy
+bindsym $mod+Print exec ~/.config/sway/scripts/screenshot_swappy.sh area
+# bindsym $mod+Print exec grim -g "$(slurp)" $screenshot_dir/$(date +%Y-%m-%d_%H-%M-%S).png && notify-send "Área guardada"
 
 # 3. Capturar la ventana activa (usando swaymsg y jq)
 bindsym $mod+Shift+Print exec swaymsg -t get_tree | jq -r '.. | select(.focused? == true).rect | "\(.x),\(.y) \(.width)x\(.height)"' | grim -g - $screenshot_dir/$(date +%Y-%m-%d_%H-%M-%S).png && notify-send "Ventana capturada"
