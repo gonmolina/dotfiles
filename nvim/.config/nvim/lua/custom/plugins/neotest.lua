@@ -8,6 +8,7 @@ return {
       'antoinemadec/FixCursorHold.nvim',
       'nvim-treesitter/nvim-treesitter',
       'nvim-neotest/neotest-python',
+      'sidlatau/neotest-dart',
     },
     config = function()
       local status_ok, neotest = pcall(require, 'neotest')
@@ -16,6 +17,7 @@ return {
       end
 
       local python = require 'neotest-python'
+      local dart = require 'neotest-dart'
 
       neotest.setup {
         summary = {
@@ -25,6 +27,10 @@ return {
           python {
             runner = 'pytest',
             python = 'python',
+          },
+          dart {
+            command = 'flutter',
+            use_lsp = true,
           },
         },
       }
